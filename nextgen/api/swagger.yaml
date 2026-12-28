@@ -12140,7 +12140,7 @@ paths:
           description: Flag to enable loading the remote trigger from git or git cache
         - schema:
             type: boolean
-            default: 'false'
+            default: false
           in: query
           name: load_from_fallback_branch
           description: Flag to load the remote trigger from its fallback branch when it is not found on the requested branch
@@ -12266,7 +12266,7 @@ paths:
           description: Is Git Experience repo harness code.
         - schema:
             type: boolean
-            default: 'false'
+            default: false
           in: query
           name: load_from_fallback_branch
           description: Flag to load the pipeline from the created non default branch
@@ -12435,7 +12435,7 @@ paths:
           description: Flag to enable loading the remote trigger from git or git cache
         - schema:
             type: boolean
-            default: 'false'
+            default: false
           in: query
           name: load_from_fallback_branch
           description: Flag to load the remote trigger from its fallback branch when it is not found on the requested branch
@@ -12564,7 +12564,7 @@ paths:
           description: Is Git Experience repo harness code.
         - schema:
             type: boolean
-            default: 'false'
+            default: false
           in: query
           name: load_from_fallback_branch
           description: Flag to load the pipeline from the created non default branch
@@ -12932,7 +12932,7 @@ paths:
           description: Flag to load the pipeline from the created non default branch
         - schema:
             type: boolean
-            default: 'false'
+            default: false
           in: query
           name: validate_async
           description: Flag to tell whether to start an asynchronous validation process or not
@@ -13252,7 +13252,7 @@ paths:
           description: Flag to load the pipeline from the created non default branch
         - schema:
             type: boolean
-            default: 'false'
+            default: false
           in: query
           name: validate_async
           description: Flag to tell whether to start an asynchronous validation process or not
@@ -13361,7 +13361,7 @@ paths:
           description: Name of the repository (for Git Experience).
         - schema:
             type: boolean
-            default: 'false'
+            default: false
           in: header
           name: Load-From-Cache
           description: Flag to enable loading the remote pipeline from git or git cache
@@ -13411,7 +13411,7 @@ paths:
           description: Name of the repository (for Git Experience).
         - schema:
             type: boolean
-            default: 'false'
+            default: false
           in: header
           name: Load-From-Cache
           description: Flag to enable loading the remote pipeline from git or git cache
@@ -13465,7 +13465,7 @@ paths:
       - $ref: '#/components/parameters/PipelineParam'
       - schema:
           type: string
-          default: false
+          default: 'false'
         in: header
         name: Load-From-Cache
         description: Flag to indicate if the data should be loaded from cache
@@ -13542,7 +13542,7 @@ paths:
       - $ref: '#/components/parameters/PipelineParam'
       - schema:
           type: string
-          default: false
+          default: 'false'
         in: header
         name: Load-From-Cache
         description: Flag to indicate if the data should be loaded from cache
@@ -13837,13 +13837,13 @@ paths:
           description: 'Module type for the entity. If its from deployments,type will be CD , if its from build type will be CI'
         - schema:
             type: boolean
-            default: 'false'
+            default: false
           in: query
           name: use_fqn_if_error_response
           description: Use FQN in error response.
         - schema:
             type: boolean
-            default: 'false'
+            default: false
           in: query
           name: notify_only_user
         - schema:
@@ -14123,9 +14123,9 @@ paths:
           description: The module from which execution was triggered.
         - schema:
             type: string
+            default: ''
           in: query
           name: notes
-          default: ''
           description: Notes of a pipeline execution
         - schema:
             type: boolean
@@ -14155,9 +14155,9 @@ paths:
           description: The module from which execution was triggered.
         - schema:
             type: string
+            default: ''
           in: query
           name: notes
-          default: ''
           description: Notes of a pipeline execution
         - schema:
             type: boolean
@@ -14188,9 +14188,9 @@ paths:
           description: The module from which execution was triggered.
         - schema:
             type: string
+            default: ''
           in: query
           name: notes
-          default: ''
           description: Notes of a pipeline execution
         - schema:
             type: boolean
@@ -14308,13 +14308,13 @@ paths:
           description: 'Module type for the entity. If its from deployments,type will be CD , if its from build type will be CI'
         - schema:
             type: boolean
-            default: 'false'
+            default: false
           in: query
           name: use_fqn_if_error_response
           description: Use FQN in error response.
         - schema:
             type: boolean
-            default: 'false'
+            default: false
           in: query
           name: notify_only_user
         - schema:
@@ -14602,9 +14602,9 @@ paths:
           description: The module from which execution was triggered.
         - schema:
             type: string
+            default: ''
           in: query
           name: notes
-          default: ''
           description: Notes of a pipeline execution
         - schema:
             type: boolean
@@ -14635,9 +14635,9 @@ paths:
           description: The module from which execution was triggered.
         - schema:
             type: string
+            default: ''
           in: query
           name: notes
-          default: ''
           description: Notes of a pipeline execution
         - schema:
             type: boolean
@@ -14669,9 +14669,9 @@ paths:
           description: The module from which execution was triggered.
         - schema:
             type: string
+            default: ''
           in: query
           name: notes
-          default: ''
           description: Notes of a pipeline execution
         - schema:
             type: boolean
@@ -19518,7 +19518,6 @@ components:
         git_details:
           $ref: '#/components/schemas/GitCreateDetails'
       required:
-        - type
         - identifier
         - name
         - yaml
@@ -19629,7 +19628,6 @@ components:
         git_details:
           $ref: '#/components/schemas/GitUpdateDetails'
       required:
-        - type
         - identifier
         - name
         - yaml
@@ -20786,21 +20784,21 @@ components:
                                 duration: 11s
               notificationRules:
                 - name: testNotify
-                      identifier: testNotify
-                      pipelineEvents:
-                        - type: PipelineSuccess
-                      template:
-                        templateRef: account.testJpmc
-                        templateInputs:
-                          variables:
-                            - name: testing2
-                              type: string
-                              value: <+input>
-                      notificationMethod:
-                        type: Webhook
-                        spec:
-                          webhookUrl: http://abc.com
-                      enabled: true
+                  identifier: testNotify
+                  pipelineEvents:
+                    - type: PipelineSuccess
+                  template:
+                    templateRef: account.testJpmc
+                    templateInputs:
+                      variables:
+                        - name: testing2
+                          type: string
+                          value: <+input>
+                  notificationMethod:
+                    type: Webhook
+                    spec:
+                      webhookUrl: http://abc.com
+                  enabled: true
       x-stoplight:
         id: h0kzal093lgia
     PipelineNotificationTemplateValidateResponseBody:
