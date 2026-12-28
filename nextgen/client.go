@@ -52,6 +52,14 @@ type APIClient struct {
 
 	AccountConnectorApi *AccountConnectorApiService
 
+	AccountInputSetsApi *AccountInputSetsApiService
+
+	AccountInputsApi *AccountInputsApiService
+
+	AccountPipelineExecutionApi *AccountPipelineExecutionApiService
+
+	AccountPipelinesApi *AccountPipelinesApiService
+
 	AccountResourceGroupsApi *AccountResourceGroupsApiService
 
 	AccountRoleAssignmentsApi *AccountRoleAssignmentsApiService
@@ -62,11 +70,21 @@ type APIClient struct {
 
 	AccountTemplateApi *AccountTemplateApiService
 
+	AccountTriggersApi *AccountTriggersApiService
+
 	FilterResourceGroupsApi *FilterResourceGroupsApiService
 
 	InputSetsApi *InputSetsApiService
 
 	OrgConnectorApi *OrgConnectorApiService
+
+	OrgInputSetsApi *OrgInputSetsApiService
+
+	OrgInputsApi *OrgInputsApiService
+
+	OrgPipelineExecutionApi *OrgPipelineExecutionApiService
+
+	OrgPipelinesApi *OrgPipelinesApiService
 
 	OrgProjectApi *OrgProjectApiService
 
@@ -75,6 +93,8 @@ type APIClient struct {
 	OrgSecretApi *OrgSecretApiService
 
 	OrgTemplateApi *OrgTemplateApiService
+
+	OrgTriggersApi *OrgTriggersApiService
 
 	OrganizationApi *OrganizationApiService
 
@@ -119,17 +139,27 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 
 	// API Services
 	c.AccountConnectorApi = (*AccountConnectorApiService)(&c.common)
+	c.AccountInputSetsApi = (*AccountInputSetsApiService)(&c.common)
+	c.AccountInputsApi = (*AccountInputsApiService)(&c.common)
+	c.AccountPipelineExecutionApi = (*AccountPipelineExecutionApiService)(&c.common)
+	c.AccountPipelinesApi = (*AccountPipelinesApiService)(&c.common)
 	c.AccountResourceGroupsApi = (*AccountResourceGroupsApiService)(&c.common)
 	c.AccountRoleAssignmentsApi = (*AccountRoleAssignmentsApiService)(&c.common)
 	c.AccountRolesApi = (*AccountRolesApiService)(&c.common)
 	c.AccountSecretApi = (*AccountSecretApiService)(&c.common)
 	c.AccountTemplateApi = (*AccountTemplateApiService)(&c.common)
+	c.AccountTriggersApi = (*AccountTriggersApiService)(&c.common)
 	c.FilterResourceGroupsApi = (*FilterResourceGroupsApiService)(&c.common)
 	c.OrgConnectorApi = (*OrgConnectorApiService)(&c.common)
+	c.OrgInputSetsApi = (*OrgInputSetsApiService)(&c.common)
+	c.OrgInputsApi = (*OrgInputsApiService)(&c.common)
+	c.OrgPipelineExecutionApi = (*OrgPipelineExecutionApiService)(&c.common)
+	c.OrgPipelinesApi = (*OrgPipelinesApiService)(&c.common)
 	c.OrgProjectApi = (*OrgProjectApiService)(&c.common)
 	c.OrgRoleAssignmentsApi = (*OrgRoleAssignmentsApiService)(&c.common)
 	c.OrgSecretApi = (*OrgSecretApiService)(&c.common)
 	c.OrgTemplateApi = (*OrgTemplateApiService)(&c.common)
+	c.OrgTriggersApi = (*OrgTriggersApiService)(&c.common)
 	c.OrganizationApi = (*OrganizationApiService)(&c.common)
 	c.OrganizationResourceGroupsApi = (*OrganizationResourceGroupsApiService)(&c.common)
 	c.OrganizationRolesApi = (*OrganizationRolesApiService)(&c.common)
@@ -219,6 +249,19 @@ func parameterToString(obj interface{}, collectionFormat string) string {
 	}
 
 	return fmt.Sprintf("%v", obj)
+}
+
+func addQueryParameter(queryParams url.Values, name string, obj interface{}, collectionFormat string) {
+	if collectionFormat == "multi" && reflect.TypeOf(obj) != nil {
+		value := reflect.ValueOf(obj)
+		if value.Kind() == reflect.Slice {
+			for i := 0; i < value.Len(); i++ {
+				queryParams.Add(name, fmt.Sprint(value.Index(i).Interface()))
+			}
+			return
+		}
+	}
+	queryParams.Add(name, parameterToString(obj, collectionFormat))
 }
 
 // callAPI do the request.
