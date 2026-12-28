@@ -151,6 +151,15 @@ func TestScopedInputSetCRUD(t *testing.T) {
 				if got := r.URL.Query().Get("pipeline"); got != "pipe" {
 					t.Errorf("pipeline query = %q, want pipe", got)
 				}
+				if r.Method == http.MethodPost || r.Method == http.MethodPut {
+					var requestBody map[string]interface{}
+					if err := json.NewDecoder(r.Body).Decode(&requestBody); err != nil {
+						t.Errorf("decode input set body: %v", err)
+					}
+					if requestBody["version"] != "1" {
+						t.Errorf("input set version = %v, want 1", requestBody["version"])
+					}
+				}
 				switch r.Method {
 				case http.MethodPost:
 					writeScopedPipelineResponse(t, w, http.StatusCreated, `{"identifier":"input"}`)
@@ -164,8 +173,8 @@ func TestScopedInputSetCRUD(t *testing.T) {
 			}))
 			defer server.Close()
 			client, ctx := newScopedPipelineTestClient(server)
-			createBody := InputSetCreateRequestBody{Identifier: "input", Name: "input", InputSetYaml: "inputSet: {}"}
-			updateBody := InputSetUpdateRequestBody{Identifier: "input", Name: "updated", InputSetYaml: "inputSet: {}"}
+			createBody := InputSetCreateRequestBody{Identifier: "input", Name: "input", InputSetYaml: "inputSet: {}", Version: "1"}
+			updateBody := InputSetUpdateRequestBody{Identifier: "input", Name: "updated", InputSetYaml: "inputSet: {}", Version: "1"}
 
 			if scope == "account" {
 				if _, _, err := client.AccountInputSetsApi.CreateInputSetAccount(ctx, createBody, "pipe", &AccountInputSetsApiCreateInputSetAccountOpts{HarnessAccount: optional.NewString("example_account")}); err != nil {
