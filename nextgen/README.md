@@ -27,6 +27,43 @@ Class | Method | HTTP request | Description
 *AccountConnectorApi* | [**GetAccountScopedConnectors**](docs/AccountConnectorApi.md#getaccountscopedconnectors) | **Get** /v1/connectors | List connectors
 *AccountConnectorApi* | [**TestAccountScopedConnector**](docs/AccountConnectorApi.md#testaccountscopedconnector) | **Get** /v1/connectors/{connector}/test-connection | Test a connector
 *AccountConnectorApi* | [**UpdateAccountScopedConnector**](docs/AccountConnectorApi.md#updateaccountscopedconnector) | **Put** /v1/connectors/{connector} | Update a connector
+*AccountInputSetsApi* | [**CreateInputSetAccount**](docs/AccountInputSetsApi.md#createinputsetaccount) | **Post** /v1/input-sets | Create an Input Set at Account Level
+*AccountInputSetsApi* | [**CreateOverlayInputSetAccount**](docs/AccountInputSetsApi.md#createoverlayinputsetaccount) | **Post** /v1/input-sets/overlay | Create an Overlay Input Set at Account Level
+*AccountInputSetsApi* | [**DeleteInputSetAccount**](docs/AccountInputSetsApi.md#deleteinputsetaccount) | **Delete** /v1/input-sets/{input-set} | Delete an Input Set at Account Level
+*AccountInputSetsApi* | [**GetInputSetAccount**](docs/AccountInputSetsApi.md#getinputsetaccount) | **Get** /v1/input-sets/{input-set} | Retrieve an Input Set at Account Level
+*AccountInputSetsApi* | [**ListInputSetsAccount**](docs/AccountInputSetsApi.md#listinputsetsaccount) | **Get** /v1/input-sets | List Input Sets at Account Level
+*AccountInputSetsApi* | [**MergeInputSetsAccount**](docs/AccountInputSetsApi.md#mergeinputsetsaccount) | **Post** /v1/input-sets/merge | Merge Input Sets at Account Level
+*AccountInputSetsApi* | [**UpdateInputSetAccount**](docs/AccountInputSetsApi.md#updateinputsetaccount) | **Put** /v1/input-sets/{input-set} | Update an Input Set at Account Level
+*AccountInputSetsApi* | [**UpdateOverlayInputSetAccount**](docs/AccountInputSetsApi.md#updateoverlayinputsetaccount) | **Put** /v1/input-sets/overlay/{input-set} | Update an Overlay Input Set at Account Level
+*AccountInputsApi* | [**GetPipelineInputsAcc**](docs/AccountInputsApi.md#getpipelineinputsacc) | **Post** /v1/pipelines/{pipeline}/inputs | Get Pipeline Inputs
+*AccountPipelineExecutionApi* | [**ExecuteAccountPipeline**](docs/AccountPipelineExecutionApi.md#executeaccountpipeline) | **Post** /v1/pipelines/{pipeline}/execute | Execute Pipeline
+*AccountPipelineExecutionApi* | [**ExecuteAccountStagesWithInputYaml**](docs/AccountPipelineExecutionApi.md#executeaccountstageswithinputyaml) | **Post** /v1/pipelines/{pipeline}/execute/stages | Execute given Stages of a Pipeline
+*AccountPipelineExecutionApi* | [**GetAccountLatestExecutionId**](docs/AccountPipelineExecutionApi.md#getaccountlatestexecutionid) | **Get** /v1/pipelines/{pipeline}/execute/latest-execution-id/{execution-id} | Latest ExecutionId from Retry Executions
+*AccountPipelineExecutionApi* | [**GetAccountRetryHistory**](docs/AccountPipelineExecutionApi.md#getaccountretryhistory) | **Get** /v1/pipelines/{pipeline}/execute/{execution-id}/retry-history | Get Retry History for a Pipeline Execution
+*AccountPipelineExecutionApi* | [**GetAccountRetryStages**](docs/AccountPipelineExecutionApi.md#getaccountretrystages) | **Get** /v1/pipelines/{pipeline}/execute/{execution-id}/retry-stages | Get retry stages for failed pipeline
+*AccountPipelineExecutionApi* | [**GetAccountStagesExecutionList**](docs/AccountPipelineExecutionApi.md#getaccountstagesexecutionlist) | **Get** /v1/pipelines/{pipeline}/execute/stages-execution-list | Get Stages execution List for a given Pipeline execution.
+*AccountPipelineExecutionApi* | [**ListAccountNotificationRulesWithUnresolvedInputs**](docs/AccountPipelineExecutionApi.md#listaccountnotificationruleswithunresolvedinputs) | **Post** /v1/pipelines/{pipeline}/execute/notification-rules/unresolved-inputs | Reconcile the list of notification rules which needs to be provided value of input variables
+*AccountPipelineExecutionApi* | [**RerunAccountPipeline**](docs/AccountPipelineExecutionApi.md#rerunaccountpipeline) | **Post** /v1/pipelines/{pipeline}/execute/rerun/{execution-id} | Rerun Pipeline
+*AccountPipelineExecutionApi* | [**RerunAccountStagesExecutionOfPipeline**](docs/AccountPipelineExecutionApi.md#rerunaccountstagesexecutionofpipeline) | **Post** /v1/pipelines/{pipeline}/execute/rerun/{execution-id}/stages | Re-run Stages Execution of a Pipeline
+*AccountPipelineExecutionApi* | [**RetryAccountPipelineWithInputsetPipelineYaml**](docs/AccountPipelineExecutionApi.md#retryaccountpipelinewithinputsetpipelineyaml) | **Post** /v1/pipelines/{pipeline}/execute/retry/{execution-id} | Retry Pipeline
+*AccountPipelineExecutionApi* | [**RunAccountDirectExecutionWithInputYaml**](docs/AccountPipelineExecutionApi.md#runaccountdirectexecutionwithinputyaml) | **Post** /v1/pipelines/{pipeline}/execute/direct | Executes a pipeline YAML directly with given input yaml
+*AccountPipelineExecutionApi* | [**RunAccountDynamicExecutionWithInputYaml**](docs/AccountPipelineExecutionApi.md#runaccountdynamicexecutionwithinputyaml) | **Post** /v1/pipelines/{pipeline}/execute/dynamic | Execute Pipeline with dynamic Input YAML
+*AccountPipelineExecutionApi* | [**RunAccountDynamicExecutionWithInputYamlInternal**](docs/AccountPipelineExecutionApi.md#runaccountdynamicexecutionwithinputyamlinternal) | **Post** /v1/pipelines/{pipeline}/execute/dynamic/internal | Execute Pipeline with dynamic Input YAML (Internal API)
+*AccountPipelineExecutionApi* | [**ValidateAccountNotificationRulesWithUnresolvedInputs**](docs/AccountPipelineExecutionApi.md#validateaccountnotificationruleswithunresolvedinputs) | **Post** /v1/pipelines/{pipeline}/execute/notification-rules/validate | Validates the pipeline level notification rules
+*AccountPipelinesApi* | [**CreatePipelineAcc**](docs/AccountPipelinesApi.md#createpipelineacc) | **Post** /v1/pipelines | Create a Pipeline
+*AccountPipelinesApi* | [**DeletePipelineAcc**](docs/AccountPipelinesApi.md#deletepipelineacc) | **Delete** /v1/pipelines/{pipeline} | Delete a Pipeline
+*AccountPipelinesApi* | [**GetInputsSchemaDetailsAcc**](docs/AccountPipelinesApi.md#getinputsschemadetailsacc) | **Get** /v1/pipelines/{pipeline}/inputs-schema | Get inputs schema details
+*AccountPipelinesApi* | [**GetPipelineAcc**](docs/AccountPipelinesApi.md#getpipelineacc) | **Get** /v1/pipelines/{pipeline} | Retrieve a Pipeline
+*AccountPipelinesApi* | [**GetPipelineMoveStatus**](docs/AccountPipelinesApi.md#getpipelinemovestatus) | **Get** /v1/pipelines/move-status/{move_id} | Get status of a pipeline move operation
+*AccountPipelinesApi* | [**GetPipelineValidateResultAcc**](docs/AccountPipelinesApi.md#getpipelinevalidateresultacc) | **Get** /v1/pipelines/validate/{uuid} | Get Pipeline Validation Result
+*AccountPipelinesApi* | [**GetStepFqnListAcc**](docs/AccountPipelinesApi.md#getstepfqnlistacc) | **Post** /v1/pipelines/step-fqn-list | Get Step FQN List
+*AccountPipelinesApi* | [**ImportPipelineFromGitAcc**](docs/AccountPipelinesApi.md#importpipelinefromgitacc) | **Post** /v1/pipelines/{pipeline}/import | Get Pipeline YAML from Git Repository
+*AccountPipelinesApi* | [**ListPipelinesAcc**](docs/AccountPipelinesApi.md#listpipelinesacc) | **Get** /v1/pipelines | List Pipelines
+*AccountPipelinesApi* | [**MoveConfigAcc**](docs/AccountPipelinesApi.md#moveconfigacc) | **Post** /v1/pipelines/{pipeline}/move-config | Move Pipeline YAML from inline to remote
+*AccountPipelinesApi* | [**PatchPipelineAcc**](docs/AccountPipelinesApi.md#patchpipelineacc) | **Patch** /v1/pipelines/{pipeline} | Patch API for pipeline
+*AccountPipelinesApi* | [**StartPipelineValidationEventAcc**](docs/AccountPipelinesApi.md#startpipelinevalidationeventacc) | **Post** /v1/pipelines/{pipeline}/validate | Start a Pipeline Validation Event
+*AccountPipelinesApi* | [**UpdatePipelineAcc**](docs/AccountPipelinesApi.md#updatepipelineacc) | **Put** /v1/pipelines/{pipeline} | Update a Pipeline
+*AccountPipelinesApi* | [**UpdatePipelineGitMetadataAcc**](docs/AccountPipelinesApi.md#updatepipelinegitmetadataacc) | **Put** /v1/pipelines/{pipeline}/git-metadata | Update GitMetadata for Remote Pipelines
 *AccountResourceGroupsApi* | [**CreateResourceGroupAcc**](docs/AccountResourceGroupsApi.md#createresourcegroupacc) | **Post** /v1/resource-groups | Create a Resource Group
 *AccountResourceGroupsApi* | [**DeleteResourceGroupAcc**](docs/AccountResourceGroupsApi.md#deleteresourcegroupacc) | **Delete** /v1/resource-groups/{resource-group} | Delete a Resource Group
 *AccountResourceGroupsApi* | [**GetResourceGroupAcc**](docs/AccountResourceGroupsApi.md#getresourcegroupacc) | **Get** /v1/resource-groups/{resource-group} | Retrieve a Resource Group
@@ -54,6 +91,10 @@ Class | Method | HTTP request | Description
 *AccountTemplateApi* | [**UpdateGitMetadataDetails**](docs/AccountTemplateApi.md#updategitmetadatadetails) | **Put** /v1/templates/git-metadata/{template} | Update Git details
 *AccountTemplateApi* | [**UpdateTemplateAcc**](docs/AccountTemplateApi.md#updatetemplateacc) | **Put** /v1/templates/{template}/versions/{version} | Update Template
 *AccountTemplateApi* | [**UpdateTemplateStableAcc**](docs/AccountTemplateApi.md#updatetemplatestableacc) | **Put** /v1/templates/{template}/versions/{version}/stable | Update Stable Template
+*AccountTriggersApi* | [**CreateTriggerAccount**](docs/AccountTriggersApi.md#createtriggeraccount) | **Post** /v1/pipelines/{pipeline}/triggers | Create a Trigger at Account Level
+*AccountTriggersApi* | [**DeleteTriggerAccount**](docs/AccountTriggersApi.md#deletetriggeraccount) | **Delete** /v1/pipelines/{pipeline}/triggers/{trigger} | Delete a Trigger at Account Level
+*AccountTriggersApi* | [**GetTriggerAccount**](docs/AccountTriggersApi.md#gettriggeraccount) | **Get** /v1/pipelines/{pipeline}/triggers/{trigger} | Retrieve a Trigger at Account Level
+*AccountTriggersApi* | [**UpdateTriggerAccount**](docs/AccountTriggersApi.md#updatetriggeraccount) | **Put** /v1/pipelines/{pipeline}/triggers/{trigger} | Update a Trigger at Account Level
 *FilterResourceGroupsApi* | [**FilterResourceGroups**](docs/FilterResourceGroupsApi.md#filterresourcegroups) | **Post** /v1/resource-groups/filter | Filter Resource Groups
 *OrgConnectorApi* | [**CreateOrgScopedConnector**](docs/OrgConnectorApi.md#createorgscopedconnector) | **Post** /v1/orgs/{org}/connectors | Create a Connector
 *OrgConnectorApi* | [**DeleteOrgScopedConnector**](docs/OrgConnectorApi.md#deleteorgscopedconnector) | **Delete** /v1/orgs/{org}/connectors/{connector} | Delete a connector
@@ -61,6 +102,43 @@ Class | Method | HTTP request | Description
 *OrgConnectorApi* | [**GetOrgScopedConnectors**](docs/OrgConnectorApi.md#getorgscopedconnectors) | **Get** /v1/orgs/{org}/connectors | List connectors
 *OrgConnectorApi* | [**TestOrgScopedConnector**](docs/OrgConnectorApi.md#testorgscopedconnector) | **Get** /v1/orgs/{org}/connectors/{connector}/test-connection | Test a connector
 *OrgConnectorApi* | [**UpdateOrgScopedConnector**](docs/OrgConnectorApi.md#updateorgscopedconnector) | **Put** /v1/orgs/{org}/connectors/{connector} | Update a connector
+*OrgInputSetsApi* | [**CreateInputSetOrg**](docs/OrgInputSetsApi.md#createinputsetorg) | **Post** /v1/orgs/{org}/input-sets | Create an Input Set at Org Level
+*OrgInputSetsApi* | [**CreateOverlayInputSetOrg**](docs/OrgInputSetsApi.md#createoverlayinputsetorg) | **Post** /v1/orgs/{org}/input-sets/overlay | Create an Overlay Input Set at Org Level
+*OrgInputSetsApi* | [**DeleteInputSetOrg**](docs/OrgInputSetsApi.md#deleteinputsetorg) | **Delete** /v1/orgs/{org}/input-sets/{input-set} | Delete an Input Set at Org Level
+*OrgInputSetsApi* | [**GetInputSetOrg**](docs/OrgInputSetsApi.md#getinputsetorg) | **Get** /v1/orgs/{org}/input-sets/{input-set} | Retrieve an Input Set at Org Level
+*OrgInputSetsApi* | [**ListInputSetsOrg**](docs/OrgInputSetsApi.md#listinputsetsorg) | **Get** /v1/orgs/{org}/input-sets | List Input Sets at Org Level
+*OrgInputSetsApi* | [**MergeInputSetsOrg**](docs/OrgInputSetsApi.md#mergeinputsetsorg) | **Post** /v1/orgs/{org}/input-sets/merge | Merge Input Sets at Org Level
+*OrgInputSetsApi* | [**UpdateInputSetOrg**](docs/OrgInputSetsApi.md#updateinputsetorg) | **Put** /v1/orgs/{org}/input-sets/{input-set} | Update an Input Set at Org Level
+*OrgInputSetsApi* | [**UpdateOverlayInputSetOrg**](docs/OrgInputSetsApi.md#updateoverlayinputsetorg) | **Put** /v1/orgs/{org}/input-sets/overlay/{input-set} | Update an Overlay Input Set at Org Level
+*OrgInputsApi* | [**GetPipelineInputsOrg**](docs/OrgInputsApi.md#getpipelineinputsorg) | **Post** /v1/orgs/{org}/pipelines/{pipeline}/inputs | Get Pipeline Inputs
+*OrgPipelineExecutionApi* | [**ExecuteOrgPipeline**](docs/OrgPipelineExecutionApi.md#executeorgpipeline) | **Post** /v1/orgs/{org}/pipelines/{pipeline}/execute | Execute Pipeline
+*OrgPipelineExecutionApi* | [**ExecuteOrgStagesWithInputYaml**](docs/OrgPipelineExecutionApi.md#executeorgstageswithinputyaml) | **Post** /v1/orgs/{org}/pipelines/{pipeline}/execute/stages | Execute given Stages of a Pipeline
+*OrgPipelineExecutionApi* | [**GetOrgLatestExecutionId**](docs/OrgPipelineExecutionApi.md#getorglatestexecutionid) | **Get** /v1/orgs/{org}/pipelines/{pipeline}/execute/latest-execution-id/{execution-id} | Latest ExecutionId from Retry Executions
+*OrgPipelineExecutionApi* | [**GetOrgRetryHistory**](docs/OrgPipelineExecutionApi.md#getorgretryhistory) | **Get** /v1/orgs/{org}/pipelines/{pipeline}/execute/{execution-id}/retry-history | Get Retry History for a Pipeline Execution
+*OrgPipelineExecutionApi* | [**GetOrgRetryStages**](docs/OrgPipelineExecutionApi.md#getorgretrystages) | **Get** /v1/orgs/{org}/pipelines/{pipeline}/execute/{execution-id}/retry-stages | Get retry stages for failed pipeline
+*OrgPipelineExecutionApi* | [**GetOrgStagesExecutionList**](docs/OrgPipelineExecutionApi.md#getorgstagesexecutionlist) | **Get** /v1/orgs/{org}/pipelines/{pipeline}/execute/stages-execution-list | Get Stages execution List for a given Pipeline execution.
+*OrgPipelineExecutionApi* | [**ListOrgNotificationRulesWithUnresolvedInputs**](docs/OrgPipelineExecutionApi.md#listorgnotificationruleswithunresolvedinputs) | **Post** /v1/orgs/{org}/pipelines/{pipeline}/execute/notification-rules/unresolved-inputs | Reconcile the list of notification rules which needs to be provided value of input variables
+*OrgPipelineExecutionApi* | [**RerunOrgPipeline**](docs/OrgPipelineExecutionApi.md#rerunorgpipeline) | **Post** /v1/orgs/{org}/pipelines/{pipeline}/execute/rerun/{execution-id} | Rerun Pipeline
+*OrgPipelineExecutionApi* | [**RerunOrgStagesExecutionOfPipeline**](docs/OrgPipelineExecutionApi.md#rerunorgstagesexecutionofpipeline) | **Post** /v1/orgs/{org}/pipelines/{pipeline}/execute/rerun/{execution-id}/stages | Re-run Stages Execution of a Pipeline
+*OrgPipelineExecutionApi* | [**RetryOrgPipelineWithInputsetPipelineYaml**](docs/OrgPipelineExecutionApi.md#retryorgpipelinewithinputsetpipelineyaml) | **Post** /v1/orgs/{org}/pipelines/{pipeline}/execute/retry/{execution-id} | Retry Pipeline
+*OrgPipelineExecutionApi* | [**RunOrgDirectExecutionWithInputYaml**](docs/OrgPipelineExecutionApi.md#runorgdirectexecutionwithinputyaml) | **Post** /v1/orgs/{org}/pipelines/{pipeline}/execute/direct | Executes a pipeline YAML directly with given input yaml
+*OrgPipelineExecutionApi* | [**RunOrgDynamicExecutionWithInputYaml**](docs/OrgPipelineExecutionApi.md#runorgdynamicexecutionwithinputyaml) | **Post** /v1/orgs/{org}/pipelines/{pipeline}/execute/dynamic | Execute Pipeline with dynamic Input YAML
+*OrgPipelineExecutionApi* | [**RunOrgDynamicExecutionWithInputYamlInternal**](docs/OrgPipelineExecutionApi.md#runorgdynamicexecutionwithinputyamlinternal) | **Post** /v1/orgs/{org}/pipelines/{pipeline}/execute/dynamic/internal | Execute Pipeline with dynamic Input YAML (Internal API)
+*OrgPipelineExecutionApi* | [**ValidateOrgNotificationRulesWithUnresolvedInputs**](docs/OrgPipelineExecutionApi.md#validateorgnotificationruleswithunresolvedinputs) | **Post** /v1/orgs/{org}/pipelines/{pipeline}/execute/notification-rules/validate | Validates the pipeline level notification rules
+*OrgPipelinesApi* | [**CreatePipelineOrg**](docs/OrgPipelinesApi.md#createpipelineorg) | **Post** /v1/orgs/{org}/pipelines | Create a Pipeline
+*OrgPipelinesApi* | [**DeletePipelineOrg**](docs/OrgPipelinesApi.md#deletepipelineorg) | **Delete** /v1/orgs/{org}/pipelines/{pipeline} | Delete a Pipeline
+*OrgPipelinesApi* | [**GetInputsSchemaDetailsOrg**](docs/OrgPipelinesApi.md#getinputsschemadetailsorg) | **Get** /v1/orgs/{org}/pipelines/{pipeline}/inputs-schema | Get inputs schema details
+*OrgPipelinesApi* | [**GetPipelineOrg**](docs/OrgPipelinesApi.md#getpipelineorg) | **Get** /v1/orgs/{org}/pipelines/{pipeline} | Retrieve a Pipeline
+*OrgPipelinesApi* | [**GetPipelineValidateResultOrg**](docs/OrgPipelinesApi.md#getpipelinevalidateresultorg) | **Get** /v1/orgs/{org}/pipelines/validate/{uuid} | Get Pipeline Validation Result
+*OrgPipelinesApi* | [**GetStepFqnListOrg**](docs/OrgPipelinesApi.md#getstepfqnlistorg) | **Post** /v1/orgs/{org}/pipelines/step-fqn-list | Get Step FQN List
+*OrgPipelinesApi* | [**ImportPipelineFromGitOrg**](docs/OrgPipelinesApi.md#importpipelinefromgitorg) | **Post** /v1/orgs/{org}/pipelines/{pipeline}/import | Get Pipeline YAML from Git Repository
+*OrgPipelinesApi* | [**ListPipelinesOrg**](docs/OrgPipelinesApi.md#listpipelinesorg) | **Get** /v1/orgs/{org}/pipelines | List Pipelines
+*OrgPipelinesApi* | [**MoveConfigOrg**](docs/OrgPipelinesApi.md#moveconfigorg) | **Post** /v1/orgs/{org}/pipelines/{pipeline}/move-config | Move Pipeline YAML from inline to remote
+*OrgPipelinesApi* | [**MoveOrgPipeline**](docs/OrgPipelinesApi.md#moveorgpipeline) | **Post** /v1/orgs/{org}/pipelines/{pipeline}/move | Move an organization level pipeline to a different organization
+*OrgPipelinesApi* | [**PatchPipelineOrg**](docs/OrgPipelinesApi.md#patchpipelineorg) | **Patch** /v1/orgs/{org}/pipelines/{pipeline} | Patch API for pipeline
+*OrgPipelinesApi* | [**StartPipelineValidationEventOrg**](docs/OrgPipelinesApi.md#startpipelinevalidationeventorg) | **Post** /v1/orgs/{org}/pipelines/{pipeline}/validate | Start a Pipeline Validation Event
+*OrgPipelinesApi* | [**UpdatePipelineGitMetadataOrg**](docs/OrgPipelinesApi.md#updatepipelinegitmetadataorg) | **Put** /v1/orgs/{org}/pipelines/{pipeline}/git-metadata | Update GitMetadata for Remote Pipelines
+*OrgPipelinesApi* | [**UpdatePipelineOrg**](docs/OrgPipelinesApi.md#updatepipelineorg) | **Put** /v1/orgs/{org}/pipelines/{pipeline} | Update a Pipeline
 *OrgProjectApi* | [**CreateOrgScopedProject**](docs/OrgProjectApi.md#createorgscopedproject) | **Post** /v1/orgs/{org}/projects | Creates a project
 *OrgProjectApi* | [**DeleteOrgScopedProject**](docs/OrgProjectApi.md#deleteorgscopedproject) | **Delete** /v1/orgs/{org}/projects/{project} | Delete a project
 *OrgProjectApi* | [**GetOrgScopedProject**](docs/OrgProjectApi.md#getorgscopedproject) | **Get** /v1/orgs/{org}/projects/{project} | Retrieve a project
@@ -83,6 +161,10 @@ Class | Method | HTTP request | Description
 *OrgTemplateApi* | [**UpdateGitMetadataDetailsOrg**](docs/OrgTemplateApi.md#updategitmetadatadetailsorg) | **Put** /v1/orgs/{org}/templates/git-metadata/{template} | Update Git details
 *OrgTemplateApi* | [**UpdateTemplateOrg**](docs/OrgTemplateApi.md#updatetemplateorg) | **Put** /v1/orgs/{org}/templates/{template}/versions/{version} | Update Template
 *OrgTemplateApi* | [**UpdateTemplateStableOrg**](docs/OrgTemplateApi.md#updatetemplatestableorg) | **Put** /v1/orgs/{org}/templates/{template}/versions/{version}/stable | Update Stable Template
+*OrgTriggersApi* | [**CreateTriggerOrg**](docs/OrgTriggersApi.md#createtriggerorg) | **Post** /v1/orgs/{org}/pipelines/{pipeline}/triggers | Create a Trigger at Org Level
+*OrgTriggersApi* | [**DeleteTriggerOrg**](docs/OrgTriggersApi.md#deletetriggerorg) | **Delete** /v1/orgs/{org}/pipelines/{pipeline}/triggers/{trigger} | Delete a Trigger at Org Level
+*OrgTriggersApi* | [**GetTriggerOrg**](docs/OrgTriggersApi.md#gettriggerorg) | **Get** /v1/orgs/{org}/pipelines/{pipeline}/triggers/{trigger} | Retrieve a Trigger at Org Level
+*OrgTriggersApi* | [**UpdateTriggerOrg**](docs/OrgTriggersApi.md#updatetriggerorg) | **Put** /v1/orgs/{org}/pipelines/{pipeline}/triggers/{trigger} | Update a Trigger at Org Level
 *OrganizationApi* | [**CreateOrganization**](docs/OrganizationApi.md#createorganization) | **Post** /v1/orgs | Create an organization
 *OrganizationApi* | [**DeleteOrganization**](docs/OrganizationApi.md#deleteorganization) | **Delete** /v1/orgs/{org} | Delete an organization
 *OrganizationApi* | [**GetOrganization**](docs/OrganizationApi.md#getorganization) | **Get** /v1/orgs/{org} | Retrieve an organization
@@ -174,71 +256,123 @@ Class | Method | HTTP request | Description
  - [AzureClientSecretKeyConnectorSpec](docs/AzureClientSecretKeyConnectorSpec.md)
  - [AzureInheritFromDelegateSystemAssignedManagedIdentityConnectorSpec](docs/AzureInheritFromDelegateSystemAssignedManagedIdentityConnectorSpec.md)
  - [AzureInheritFromDelegateUserAssignedManagedIdentityConnectorSpec](docs/AzureInheritFromDelegateUserAssignedManagedIdentityConnectorSpec.md)
- - [Connector](docs/Connector.md)
  - [ConnectorConnectivityDetail](docs/ConnectorConnectivityDetail.md)
  - [ConnectorRequest](docs/ConnectorRequest.md)
  - [ConnectorResponse](docs/ConnectorResponse.md)
  - [ConnectorSpec](docs/ConnectorSpec.md)
  - [ConnectorTestConnectionErrorDetail](docs/ConnectorTestConnectionErrorDetail.md)
  - [ConnectorTestConnectionResponse](docs/ConnectorTestConnectionResponse.md)
+ - [Connector](docs/Connector.md)
  - [CreateOrganizationRequest](docs/CreateOrganizationRequest.md)
  - [CreateProjectRequest](docs/CreateProjectRequest.md)
  - [CreateResourceGroupRequest](docs/CreateResourceGroupRequest.md)
  - [CreateRoleRequest](docs/CreateRoleRequest.md)
+ - [DirectPipelineExecuteRequestBody](docs/DirectPipelineExecuteRequestBody.md)
+ - [DynamicPipelineExecuteInternalRequestBody](docs/DynamicPipelineExecuteInternalRequestBody.md)
+ - [DynamicPipelineExecuteRequestBody](docs/DynamicPipelineExecuteRequestBody.md)
  - [EntityGitDetails](docs/EntityGitDetails.md)
- - [Environment](docs/Environment.md)
  - [EnvironmentRequest](docs/EnvironmentRequest.md)
  - [EnvironmentResponse](docs/EnvironmentResponse.md)
+ - [Environment](docs/Environment.md)
+ - [ExecutionDetails](docs/ExecutionDetails.md)
+ - [ExecutionInfo](docs/ExecutionInfo.md)
+ - [ExecutionStatus](docs/ExecutionStatus.md)
  - [ExecutionSummary](docs/ExecutionSummary.md)
  - [ExecutorInfo](docs/ExecutorInfo.md)
- - [GitCreateDetails](docs/GitCreateDetails.md)
+ - [FixedValueFieldDependencyDetailsDto](docs/FixedValueFieldDependencyDetailsDto.md)
  - [GitCreateDetails1](docs/GitCreateDetails1.md)
- - [GitDetails](docs/GitDetails.md)
+ - [GitCreateDetails](docs/GitCreateDetails.md)
  - [GitDetailsMetadata](docs/GitDetailsMetadata.md)
+ - [GitDetails](docs/GitDetails.md)
  - [GitFindDetails](docs/GitFindDetails.md)
  - [GitHttpConnectorSpec](docs/GitHttpConnectorSpec.md)
  - [GitHttpEncryptedConnectorSpec](docs/GitHttpEncryptedConnectorSpec.md)
+ - [GitMetadataUpdateRequestBody](docs/GitMetadataUpdateRequestBody.md)
+ - [GitMoveDetails](docs/GitMoveDetails.md)
  - [GitSshConnectorSpec](docs/GitSshConnectorSpec.md)
- - [GitUpdateDetails](docs/GitUpdateDetails.md)
  - [GitUpdateDetails1](docs/GitUpdateDetails1.md)
+ - [GitUpdateDetails](docs/GitUpdateDetails.md)
+ - [GovernanceStatus](docs/GovernanceStatus.md)
+ - [InputDetailsDto](docs/InputDetailsDto.md)
+ - [InputSetErrorWrapperDto](docs/InputSetErrorWrapperDto.md)
+ - [InputSetTemplateRequestBody](docs/InputSetTemplateRequestBody.md)
+ - [InputsResponseBody](docs/InputsResponseBody.md)
+ - [MergeInputSetRequestBody](docs/MergeInputSetRequestBody.md)
+ - [MergeInputSetResponseBody](docs/MergeInputSetResponseBody.md)
  - [ModuleType](docs/ModuleType.md)
+ - [MoveConfigOperationType](docs/MoveConfigOperationType.md)
  - [NodeInfo](docs/NodeInfo.md)
- - [Organization](docs/Organization.md)
+ - [NotificationRulesData](docs/NotificationRulesData.md)
+ - [NotificationTemplateReconcileRequestBody](docs/NotificationTemplateReconcileRequestBody.md)
+ - [OpaOnSaveStatus](docs/OpaOnSaveStatus.md)
+ - [OrgPipelineMoveRequestBody](docs/OrgPipelineMoveRequestBody.md)
  - [OrganizationResponse](docs/OrganizationResponse.md)
+ - [Organization](docs/Organization.md)
+ - [OverlayInputSetCreateRequestBody](docs/OverlayInputSetCreateRequestBody.md)
+ - [OverlayInputSetResponseBody](docs/OverlayInputSetResponseBody.md)
+ - [OverlayInputSetUpdateRequestBody](docs/OverlayInputSetUpdateRequestBody.md)
  - [PipelineCreateRequestBody](docs/PipelineCreateRequestBody.md)
  - [PipelineCreateResponseBody](docs/PipelineCreateResponseBody.md)
+ - [PipelineExecuteRequestBody](docs/PipelineExecuteRequestBody.md)
+ - [PipelineExecuteResponseBody](docs/PipelineExecuteResponseBody.md)
  - [PipelineGetResponseBody](docs/PipelineGetResponseBody.md)
+ - [PipelineGovernanceMetadata](docs/PipelineGovernanceMetadata.md)
+ - [PipelineGovernancePolicySet](docs/PipelineGovernancePolicySet.md)
+ - [PipelineGovernancePolicy](docs/PipelineGovernancePolicy.md)
+ - [PipelineInputSchemaDetailsResponseBody](docs/PipelineInputSchemaDetailsResponseBody.md)
  - [PipelineListResponseBody](docs/PipelineListResponseBody.md)
+ - [PipelineMoveConfigRequestBody](docs/PipelineMoveConfigRequestBody.md)
+ - [PipelineMoveResponseBody](docs/PipelineMoveResponseBody.md)
+ - [PipelineMoveScopeBody](docs/PipelineMoveScopeBody.md)
+ - [PipelineMoveStatusResponseBody](docs/PipelineMoveStatusResponseBody.md)
+ - [PipelineNotificationTemplateValidateResponseBody](docs/PipelineNotificationTemplateValidateResponseBody.md)
+ - [PipelinePatchRequestBody](docs/PipelinePatchRequestBody.md)
  - [PipelineUpdateRequestBody](docs/PipelineUpdateRequestBody.md)
+ - [PipelineYamlInputDetailsDto](docs/PipelineYamlInputDetailsDto.md)
+ - [PipelineYamlInputDto](docs/PipelineYamlInputDto.md)
+ - [PipelineYamlInputMetadataDto](docs/PipelineYamlInputMetadataDto.md)
  - [Principal](docs/Principal.md)
- - [Project](docs/Project.md)
  - [ProjectResponse](docs/ProjectResponse.md)
+ - [Project](docs/Project.md)
  - [RecentExecutionInfo](docs/RecentExecutionInfo.md)
+ - [RerunPipelineRequest](docs/RerunPipelineRequest.md)
  - [ResourceFilter](docs/ResourceFilter.md)
  - [ResourceGroupFilterRequestBody](docs/ResourceGroupFilterRequestBody.md)
  - [ResourceGroupScope](docs/ResourceGroupScope.md)
  - [ResourceGroupsResponse](docs/ResourceGroupsResponse.md)
  - [ResourceSelectorFilter](docs/ResourceSelectorFilter.md)
- - [RoleAssignment](docs/RoleAssignment.md)
+ - [RetryGroup](docs/RetryGroup.md)
+ - [RetryHistoryResponseDto](docs/RetryHistoryResponseDto.md)
+ - [RetryInfo](docs/RetryInfo.md)
+ - [RetryLatestExecutionResponseDto](docs/RetryLatestExecutionResponseDto.md)
+ - [RetryPipelineRequest](docs/RetryPipelineRequest.md)
+ - [RetryStageInfo](docs/RetryStageInfo.md)
+ - [RetryStagesMetadataDto](docs/RetryStagesMetadataDto.md)
  - [RoleAssignmentResponse](docs/RoleAssignmentResponse.md)
+ - [RoleAssignment](docs/RoleAssignment.md)
  - [RoleScope](docs/RoleScope.md)
  - [RolesResponse](docs/RolesResponse.md)
- - [Secret](docs/Secret.md)
+ - [RunStageRequestBody](docs/RunStageRequestBody.md)
+ - [RuntimeInputDependencyDetailsDto](docs/RuntimeInputDependencyDetailsDto.md)
  - [SecretFileSpec](docs/SecretFileSpec.md)
  - [SecretRequest](docs/SecretRequest.md)
  - [SecretResponse](docs/SecretResponse.md)
  - [SecretSpec](docs/SecretSpec.md)
  - [SecretTextSpec](docs/SecretTextSpec.md)
- - [Service](docs/Service.md)
+ - [Secret](docs/Secret.md)
  - [ServiceOverrideRequest](docs/ServiceOverrideRequest.md)
  - [ServiceOverrideResponse](docs/ServiceOverrideResponse.md)
  - [ServiceRequest](docs/ServiceRequest.md)
  - [ServiceResponse](docs/ServiceResponse.md)
+ - [Service](docs/Service.md)
  - [SshKerberosTgtKeyTabFileSpec](docs/SshKerberosTgtKeyTabFileSpec.md)
  - [SshKerberosTgtPasswordSpec](docs/SshKerberosTgtPasswordSpec.md)
  - [SshKeyPathSpec](docs/SshKeyPathSpec.md)
  - [SshKeyReferenceSpec](docs/SshKeyReferenceSpec.md)
  - [SshPasswordSpec](docs/SshPasswordSpec.md)
+ - [StageExecutionResponseBody](docs/StageExecutionResponseBody.md)
+ - [StepFqnInfo](docs/StepFqnInfo.md)
+ - [StepFqnRequestBody](docs/StepFqnRequestBody.md)
  - [TemplateCreateRequestBody](docs/TemplateCreateRequestBody.md)
  - [TemplateMetadataSummaryResponse](docs/TemplateMetadataSummaryResponse.md)
  - [TemplateResponse](docs/TemplateResponse.md)
@@ -247,11 +381,20 @@ Class | Method | HTTP request | Description
  - [TemplateUpdateRequestBody](docs/TemplateUpdateRequestBody.md)
  - [TemplateUpdateStableResponse](docs/TemplateUpdateStableResponse.md)
  - [TemplateWithInputsResponse](docs/TemplateWithInputsResponse.md)
+ - [TriggerBody](docs/TriggerBody.md)
+ - [TriggerCreateRequestBody](docs/TriggerCreateRequestBody.md)
+ - [TriggerExecutorInfo](docs/TriggerExecutorInfo.md)
+ - [TriggerGetResponseBody](docs/TriggerGetResponseBody.md)
+ - [TriggerResponseBody](docs/TriggerResponseBody.md)
+ - [TriggerUpdateRequestBody](docs/TriggerUpdateRequestBody.md)
+ - [UnresolvedNotificationRulesResponseBody](docs/UnresolvedNotificationRulesResponseBody.md)
  - [UpdateOrganizationRequest](docs/UpdateOrganizationRequest.md)
  - [UpdateProjectRequest](docs/UpdateProjectRequest.md)
  - [WinRmNtlmSpec](docs/WinRmNtlmSpec.md)
  - [WinRmTgtKeyTabFileSpec](docs/WinRmTgtKeyTabFileSpec.md)
  - [WinRmTgtPasswordSpec](docs/WinRmTgtPasswordSpec.md)
+ - [YamlInputDependencyDetailsDto](docs/YamlInputDependencyDetailsDto.md)
+ - [YamlInputType](docs/YamlInputType.md)
  - [YamlSchemaErrorWrapper](docs/YamlSchemaErrorWrapper.md)
 
 ## Documentation For Authorization
