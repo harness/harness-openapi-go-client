@@ -22,4 +22,6 @@ type InputSetUpdateRequestBody struct {
 	// Input Set tags
 	Tags       map[string]string         `json:"tags,omitempty"`
 	GitDetails *InputSetGitUpdateDetails `json:"git_details,omitempty"`
+	// Input set yaml version, should be one of '0' or '1'
+	Version string `json:"version,omitempty"`
 }
